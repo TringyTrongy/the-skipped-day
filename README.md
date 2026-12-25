@@ -8,7 +8,7 @@ On 24 December 2026, Bengaluru woke up to a full-moon day, Purnima. Mumbai did n
 
 The Hindu calendar names each date after the tithi, the moon's day, that is running at sunrise. A tithi is never quite 24 hours long, so some of them begin and end between two sunrises and are skipped, and some cover two sunrises and are used twice.
 
-This page draws both kinds of day to scale, one above the other. Drag it. Jump to the next skip. Pick your city. Try your birthday.
+This page draws both kinds of day to scale, one above the other. Drag it. Jump to the next skip. Pick your city. Look up your birthday.
 
 ## How it works
 
@@ -45,7 +45,7 @@ npm start
 npm test
 ```
 
-Then open http://localhost:4193. Nine tests.
+Then open http://localhost:4193. Ten tests.
 
 ## Read
 

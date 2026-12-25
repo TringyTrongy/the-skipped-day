@@ -15,9 +15,11 @@ export function when(angle, t) { for (let i = 0; i < 30; i++) { const e = near(a
 /** A tithi is 12 of those degrees. Numbered 0 to 29 from the new moon. */
 export const NAMES = ['Pratipada', 'Dvitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dvadashi', 'Trayodashi', 'Chaturdashi'];
 export const name = (n) => (n === 14 ? 'Purnima' : n === 29 ? 'Amavasya' : NAMES[n % 15]), half = (n) => (n < 15 ? 'Shukla' : 'Krishna');
-export const tithi = (t) => Math.floor(ahead(t) / 12);
+const NAGARI = ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी'];
+export const nagari = (n) => (n === 14 ? 'पूर्णिमा' : n === 29 ? 'अमावस्या' : NAGARI[n % 15]);
+export const tithi = (t) => Math.floor(ahead(t) / 12) % 30;
 /** Every tithi that touches the time from a to b, with its true start and end. */
-export function tithis(a, b) { const out = []; let n = tithi(a), start = when(n * 12, a); if (start > a) start = when(n * 12, a - 0.5); while (start < b) { const end = when((n + 1) * 12, start + 0.98); out.push({ n, start, end }); start = end; n = (n + 1) % 30; } return out; }
+export function tithis(a, b) { const out = []; let n = tithi(a), start = when(n * 12, a); if (start > a) { n = (n + 29) % 30; start = when(n * 12, a - 0.98); } while (start < b) { const end = when((n + 1) * 12, start + 0.98); out.push({ n, start, end }); start = end; n = (n + 1) % 30; } return out; }
 /** Sunrise on a day (days since 1970, local date) at a place, as the top edge of the Sun appears. With `side` 1, sunset. */
 export function sunrise(day, { lat, lon }, side = -1) {
   let t = day + 0.5 + side * 0.25 - lon / 360; for (let i = 0; i < 4; i++) { const L = sun(t), T = century(t), e = 23.4393 - 0.013 * T, dec = Math.asin(sin(e) * sin(L)) / D, ra = turn(Math.atan2(cos(e) * sin(L), cos(L)) / D), c = (sin(-0.833) - sin(lat) * sin(dec)) / (cos(lat) * cos(dec)), H = side * Math.acos(Math.max(-1, Math.min(1, c))) / D, star = turn(280.46061837 + 360.98564736629 * (t + 2440587.5 - 2451545) + lon); t += near(H + ra - star) / 360.9856; } return t;
